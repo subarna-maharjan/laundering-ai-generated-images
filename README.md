@@ -300,17 +300,17 @@ Follow progress with `squeue -u $USER` and the files in `logs/`.
 | --- | --- |
 | Fig. 2, example images per generator | `figures/fig10_examples_generators.*` |
 | Fig. 3, example edits | `figures/fig12_examples_attacks.*` |
-| Table V, install check against published GenImage numbers | `tables/rq1_genimage_sanity.csv` |
-| Table VI, clean AUC and catch rate per generator | `tables/rq1_clean.csv`, `tables/calibration.csv` |
+| Table VI, install check against published GenImage numbers | `tables/rq1_genimage_sanity.csv` |
+| Table VII, clean AUC and catch rate per generator | `tables/rq1_clean.csv`, `tables/calibration.csv` |
 | Pairwise DeLong tests | `tables/rq1_delong.csv` |
 | Fig. 4, format reliance | `tables/rq1_format.csv`, `figures/fig2_format_reliance.*` |
-| Table VII and Fig. 5, decoder probes | `tables/rq2_probes.csv`, `tables/rq2_spearman.csv`, `figures/fig5_probes_vs_generators.*` |
-| Table VIII and Fig. 6, L1 to L3 edits | `tables/rq3_attacks.csv`, `figures/fig3_attacks_by_detector.*` |
-| Table IX and Fig. 7, L3 controls and AI-edited real photos | `tables/rq3_l3_controls.csv`, `tables/rq3_ai_edited.csv`, `figures/fig4_ai_edited_reals.*` |
-| Table X and Fig. 8, targeted attack and transfer | `tables/rq3_l4_pgd.csv`, `tables/rq3_l4_family.csv`, `figures/fig8_pgd_transfer.*` |
+| Table VIII and Fig. 5, decoder probes | `tables/rq2_probes.csv`, `tables/rq2_spearman.csv`, `figures/fig5_probes_vs_generators.*` |
+| Table IX and Fig. 6, L1 to L3 edits | `tables/rq3_attacks.csv`, `figures/fig3_attacks_by_detector.*` |
+| Table X and Fig. 7, L3 controls and AI-edited real photos | `tables/rq3_l3_controls.csv`, `tables/rq3_ai_edited.csv`, `figures/fig4_ai_edited_reals.*` |
+| Table XI and Fig. 8, targeted attack and transfer | `tables/rq3_l4_pgd.csv`, `tables/rq3_l4_family.csv`, `figures/fig8_pgd_transfer.*` |
 | Fig. 9, detector pairs | `tables/rq4_pairs.csv`, `figures/fig6_pairs_kappa_vs_gain.*` |
-| Table XI, ensembles | `tables/rq4_ensembles.csv` |
-| Table XII, retrained CLIP head | `tables/rq4_retrain.csv` |
+| Table XII, ensembles | `tables/rq4_ensembles.csv` |
+| Table XIII, retrained CLIP head | `tables/rq4_retrain.csv` |
 | Image quality of every edit | `tables/quality.csv`, `quality_per_image.csv` |
 | Double-JPEG limitation | `tables/limit_double_jpeg.csv` |
 
