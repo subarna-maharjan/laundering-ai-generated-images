@@ -39,3 +39,6 @@ if [ ! -f weights/aide/sd14_train.pth ]; then
     echo "  https://drive.google.com/drive/folders/1qx76UFvDpgCxaPLBCmsA2WY-SSzeJrd4"
     echo "and place it at detectors/weights/aide/sd14_train.pth"
 fi
+
+echo
+echo "Next, once sd14_train.pth is in place: python setup/prefetch_weights.py"

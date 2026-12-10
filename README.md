@@ -161,9 +161,24 @@ AEROBLADE autoencoders are fetched from Hugging Face on first use. AIDE's checkp
 Google Drive and has to be downloaded by hand: the script prints the link and where to put
 `sd14_train.pth`.
 
-Every detector is used exactly as released. The small deviations needed to run them in one pipeline,
-such as upscaling UnivFD inputs smaller than 224 px instead of zero-padding them, are listed in
-`scripts/detectors.py` and in Section IV-C of the report.
+Once `sd14_train.pth` is in place, download the remaining detector weights while you still have
+internet access (on HPRC, on the login node):
+
+```bash
+python setup/prefetch_weights.py
+```
+
+This loads every detector once on the CPU, which stores the Community Forensics model and its ViT
+backbone, AIDE's ConvNeXt backbone, the three AEROBLADE autoencoders and the LPIPS networks in the
+project's `hf_home/` and `torch_home/` caches. It ends with "all detector weights are cached" or names
+the detector that is still missing. This step is needed because the Slurm job files run in offline
+mode (`HF_HUB_OFFLINE=1`), as cluster compute nodes usually have no internet.
+
+Every detector is used exactly as released. Only small changes were needed to run all six in one
+pipeline: UnivFD upscales inputs smaller than 224 px instead of zero-padding them, AEROBLADE splits
+batches to fit in memory, NPR and AEROBLADE trim up to 7 px from raw COCO files so the size divides
+evenly, and AIDE reproduces the non-antialiased resize of torchvision 0.15, the version it was
+released with.
 
 ### 4. Generating the fake images
 
@@ -283,15 +298,17 @@ Follow progress with `squeue -u $USER` and the files in `logs/`.
 
 | Report item | File in `results/` |
 | --- | --- |
-| Table IV, install check against published GenImage numbers | `tables/rq1_genimage_sanity.csv` |
+| Fig. 2, example images per generator | `figures/fig10_examples_generators.*` |
+| Fig. 3, example edits | `figures/fig12_examples_attacks.*` |
+| Table V, install check against published GenImage numbers | `tables/rq1_genimage_sanity.csv` |
 | Table VI, clean AUC and catch rate per generator | `tables/rq1_clean.csv`, `tables/calibration.csv` |
 | Pairwise DeLong tests | `tables/rq1_delong.csv` |
-| Fig. 3, format reliance | `tables/rq1_format.csv`, `figures/fig2_format_reliance.*` |
-| Table VII and Fig. 4, decoder probes | `tables/rq2_probes.csv`, `tables/rq2_spearman.csv`, `figures/fig5_probes_vs_generators.*` |
-| Table VIII and Fig. 5, L1 to L3 edits | `tables/rq3_attacks.csv`, `figures/fig3_attacks_by_detector.*` |
-| Table IX and Fig. 6, L3 controls and AI-edited real photos | `tables/rq3_l3_controls.csv`, `tables/rq3_ai_edited.csv`, `figures/fig4_ai_edited_reals.*` |
-| Table X, white-box attack and transfer | `tables/rq3_l4_pgd.csv`, `tables/rq3_l4_family.csv` |
-| Fig. 7, detector pairs | `tables/rq4_pairs.csv`, `figures/fig6_pairs_kappa_vs_gain.*` |
+| Fig. 4, format reliance | `tables/rq1_format.csv`, `figures/fig2_format_reliance.*` |
+| Table VII and Fig. 5, decoder probes | `tables/rq2_probes.csv`, `tables/rq2_spearman.csv`, `figures/fig5_probes_vs_generators.*` |
+| Table VIII and Fig. 6, L1 to L3 edits | `tables/rq3_attacks.csv`, `figures/fig3_attacks_by_detector.*` |
+| Table IX and Fig. 7, L3 controls and AI-edited real photos | `tables/rq3_l3_controls.csv`, `tables/rq3_ai_edited.csv`, `figures/fig4_ai_edited_reals.*` |
+| Table X and Fig. 8, targeted attack and transfer | `tables/rq3_l4_pgd.csv`, `tables/rq3_l4_family.csv`, `figures/fig8_pgd_transfer.*` |
+| Fig. 9, detector pairs | `tables/rq4_pairs.csv`, `figures/fig6_pairs_kappa_vs_gain.*` |
 | Table XI, ensembles | `tables/rq4_ensembles.csv` |
 | Table XII, retrained CLIP head | `tables/rq4_retrain.csv` |
 | Image quality of every edit | `tables/quality.csv`, `quality_per_image.csv` |
@@ -313,6 +330,11 @@ manifest, such as `data/images/L1/jpeg75/real.zip/000000378284.jpg`.
 
 Results are deterministic up to GPU numerics: COCO selection uses seed 2026, generation uses the COCO
 image id as the seed, every edit is seeded per image, and the bootstrap is seeded.
+
+Score on a GPU, as we did. GPU scoring is repeatable: the same image scored in different jobs gets the
+same score. On a CPU, five detectors agree with our scores to within 1%, but AIDE's scores can differ
+noticeably, because its very large ConvNeXt backbone is sensitive to the small arithmetic differences
+between CPU and GPU.
 
 AEROBLADE runs out of memory on 161 very large raw GenImage files on a 24 GB GPU. This affects only
 the raw anchor check, not any result in the main tables.
